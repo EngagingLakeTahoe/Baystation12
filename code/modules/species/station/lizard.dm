@@ -78,8 +78,11 @@
 		/obj/aura/regenerating/human/unathi
 		)
 
+	passive_scent_detection = FALSE
+
 	inherent_verbs = list(
-		/mob/living/carbon/human/proc/diona_heal_toggle
+		/mob/living/carbon/human/proc/diona_heal_toggle,
+		/mob/living/carbon/human/proc/sample_air
 		)
 
 	has_organ = list(
@@ -171,3 +174,8 @@
 
 /singleton/species/unathi/get_bodytype(mob/living/carbon/human/H)
 	return SPECIES_UNATHI
+
+/singleton/species/unathi/post_organ_rejuvenate(obj/item/organ/organ)
+	var/obj/item/organ/external/external_organ = organ
+	if(istype(external_organ) && (external_organ.organ_tag == BP_L_HAND || external_organ.organ_tag == BP_R_HAND))
+		external_organ.limb_flags |= ORGAN_FLAG_COVERED_BY_CLIPPED_GLOVES
